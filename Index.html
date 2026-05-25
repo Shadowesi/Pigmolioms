@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pygmalion – A márványszerelem mítosza</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: #111;
+      color: #f0ead8;
+      font-family: 'Lora', Georgia, serif;
+      font-size: 17px;
+      line-height: 1.8;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: linear-gradient(160deg, #1e1207 0%, #111 100%);
+      padding: 2rem;
+      border-bottom: 1px solid rgba(200,160,60,0.2);
+    }
+    .hero-content { max-width: 640px; }
+    .hero .label {
+      font-family: 'Cinzel', serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: #c8a03c;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(4rem, 12vw, 9rem);
+      font-weight: 700;
+      line-height: 1;
+      color: #f0ead8;
+      margin-bottom: 1rem;
+    }
+    .hero .subtitle {
+      font-style: italic;
+      font-size: 1.1rem;
+      color: #b0a080;
+      margin-bottom: 2.5rem;
+    }
+    .btn-scroll {
+      display: inline-block;
+      font-family: 'Cinzel', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #111;
+      background: #c8a03c;
+      text-decoration: none;
+      padding: 0.8rem 2rem;
+      transition: opacity 0.2s;
+    }
+    .btn-scroll:hover { opacity: 0.85; }
+
+    /* NAV */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 99;
+      background: rgba(17,17,17,0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(200,160,60,0.15);
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+      padding: 0.75rem 1rem;
+    }
+    nav a {
+      font-family: 'Cinzel', serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #a09070;
+      text-decoration: none;
+      padding: 0.4rem 0.9rem;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: #c8a03c; }
+
+    /* SECTIONS */
+    .section { padding: 5rem 1.5rem; }
+    .section.alt { background: rgba(255,255,255,0.025); }
+    .container { max-width: 860px; margin: 0 auto; }
+
+    .section-tag {
+      display: inline-block;
+      font-family: 'Cinzel', serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: #c8a03c;
+      margin-bottom: 1rem;
+    }
+    h2 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.6rem, 4vw, 2.6rem);
+      font-weight: 700;
+      color: #f0ead8;
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+    .divider {
+      width: 80px;
+      height: 2px;
+      background: linear-gradient(90deg, #c8a03c, transparent);
+      margin-bottom: 2rem;
+    }
+    p { color: rgba(240,234,216,0.82); margin-bottom: 1.2rem; }
+    em { color: #d4af5a; font-style: italic; }
+
+    /* BLOCKQUOTE */
+    blockquote {
+      border-left: 3px solid #c8a03c;
+      margin: 2rem 0;
+      padding: 1.25rem 1.75rem;
+      background: rgba(200,160,60,0.05);
+    }
+    blockquote p {
+      font-style: italic;
+      font-size: 1.05rem;
+      color: #c4b99a;
+      margin-bottom: 0.5rem;
+    }
+    blockquote cite {
+      font-family: 'Cinzel', serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      color: #c8a03c;
+      text-transform: uppercase;
+      font-style: normal;
+    }
+
+    /* CARDS */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+      margin-top: 2rem;
+    }
+    .card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(200,160,60,0.18);
+      padding: 1.75rem;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .card:hover {
+      border-color: rgba(200,160,60,0.45);
+      transform: translateY(-3px);
+    }
+    .card h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #d4af5a;
+      margin-bottom: 0.6rem;
+    }
+    .card p { font-size: 0.95rem; margin: 0; }
+
+    /* QUIZ */
+    .quiz-intro { margin-bottom: 2rem; }
+    .quiz-box {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(200,160,60,0.2);
+      padding: 2rem;
+    }
+    .quiz-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+    .quiz-header span {
+      font-family: 'Cinzel', serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      color: #c8a03c;
+      white-space: nowrap;
+    }
+    .progress-bar {
+      flex: 1;
+      height: 2px;
+      background: rgba(200,160,60,0.15);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: #c8a03c;
+      transition: width 0.4s ease;
+    }
+    .q-num {
+      font-family: 'Cinzel', serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #c8a03c;
+      margin-bottom: 0.75rem;
+    }
+    .q-text {
+      font-size: 1.15rem;
+      font-style: italic;
+      color: #f0ead8;
+      margin-bottom: 1.5rem;
+      line-height: 1.6;
+    }
+    .options { display: grid; gap: 0.6rem; margin-bottom: 1rem; }
+    .opt {
+      background: transparent;
+      border: 1px solid rgba(200,160,60,0.22);
+      color: rgba(240,234,216,0.85);
+      font-family: 'Lora', serif;
+      font-size: 0.98rem;
+      padding: 0.85rem 1.2rem;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.25s;
+      width: 100%;
+    }
+    .opt:hover:not(:disabled) {
+      border-color: rgba(200,160,60,0.5);
+      background: rgba(200,160,60,0.06);
+      color: #f0ead8;
+    }
+    .opt.correct  { border-color: #4a9e50; background: rgba(74,158,80,0.1);  color: #7dca7d; }
+    .opt.wrong    { border-color: #9e4040; background: rgba(158,64,64,0.1);  color: #d07070; }
+    .opt.show-ok  { border-color: rgba(74,158,80,0.4); color: #7dca7d; }
+    .opt:disabled { cursor: default; }
+    .feedback {
+      font-style: italic;
+      font-size: 0.95rem;
+      color: #a09070;
+      min-height: 1.5rem;
+      margin-bottom: 1rem;
+      padding-left: 0.75rem;
+      border-left: 2px solid rgba(200,160,60,0.3);
+    }
+    .quiz-nav { text-align: right; }
+    .btn-next {
+      font-family: 'Cinzel', serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      background: #c8a03c;
+      color: #111;
+      border: none;
+      padding: 0.8rem 1.8rem;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .btn-next:hover { opacity: 0.85; }
+    .btn-next.hidden { display: none; }
+
+    /* RESULT */
+    .result { text-align: center; padding: 2rem 1rem; }
+    .result.hidden { display: none; }
+    .result-score {
+      font-family: 'Cinzel', serif;
+      font-size: 4.5rem;
+      font-weight: 700;
+      color: #c8a03c;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+    .result-msg {
+      font-style: italic;
+      font-size: 1.1rem;
+      color: #c4b99a;
+      margin-bottom: 2rem;
+    }
+    .btn-retry {
+      font-family: 'Cinzel', serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      background: transparent;
+      color: #c8a03c;
+      border: 1px solid rgba(200,160,60,0.4);
+      padding: 0.8rem 1.8rem;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+    .btn-retry:hover { background: rgba(200,160,60,0.08); border-color: #c8a03c; }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      border-top: 1px solid rgba(200,160,60,0.12);
+    }
+    footer p {
+      font-family: 'Cinzel', serif;
+      font-size: 0.58rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(160,144,112,0.4);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="hero-content">
+      <p class="label">Görög mitológia · Ovidius</p>
+      <h1>Pygmalion</h1>
+      <p class="subtitle">A márványba vésett szerelem mítosza</p>
+      <a href="#tortenet" class="btn-scroll">Fedezd fel ↓</a>
+    </div>
+  </header>
+
+  <nav>
+    <a href="#tortenet">Történet</a>
+    <a href="#szereplok">Szereplők</a>
+    <a href="#ovidius">Ovidius</a>
+    <a href="#utelet">Utóélet</a>
+    <a href="#kviz">Kvíz</a>
+  </nav>
+
+  <section id="tortenet" class="section">
+    <div class="container">
+      <span class="section-tag">I. fejezet</span>
+      <h2>A márványszerelem születése</h2>
+      <div class="divider"></div>
+      <p>Pygmalion ciprusi szobrász volt, aki megundorodva a nők erkölcstelenségétől fogadta, hogy soha nem házasodik meg. Ehelyett egész életét a művészetnek szentelte, és elefántcsontból megalkotta az életének legszebb alkotását: egy tökéletes nőalakot, amelynek szépsége felülmúlta minden halandó nőét.</p>
+      <p>Az alkotás olyan mesterien sikerült, hogy maga a szobrász sem tudott ellenállni szépségének. Lassan beleszeretett saját szobrába — ruhákat hozott neki, ékszereket ajándékozott, és úgy bánt vele, mintha élő lény lett volna.</p>
+      <blockquote>
+        <p>„Ars adeo latet arte sua" — a művészet annyira elrejti önmagát a saját mesterségében.</p>
+        <cite>Ovidius · Metamorphoses X, 252</cite>
+      </blockquote>
+      <p>Aphrodité ünnepén Pygmalion az istennő oltárához járult, és félénken kért egy feleséget — olyat, aki hasonlít az elefántcsont szoborra. Az istennő megértette igazi kérését, és háromszor lobbantotta fel az oltár lángját.</p>
+      <p>Mikor Pygmalion hazatért és megcsókolta a szobrot, ajkai melegséget éreztek. A márvány engedett, a test megpuhult, mint a viasz a napon — Galatea életre kelt.</p>
+    </div>
+  </section>
+
+  <section id="szereplok" class="section alt">
+    <div class="container">
+      <span class="section-tag">II. fejezet</span>
+      <h2>Szereplők és istenek</h2>
+      <div class="divider"></div>
+      <div class="cards">
+        <div class="card">
+          <h3>Pygmalion</h3>
+          <p>Ciprusi szobrász, aki elefántcsontból faragja meg tökéletes alkotását. Neve az életre kelt szobor megalkotójának archetípusává vált a nyugati kultúrában.</p>
+        </div>
+        <div class="card">
+          <h3>Galatea</h3>
+          <p>A szobor neve — amelyet Ovidius nem ad meg — a késő antikvitásban kapta ezt a nevet. Jelentése: „tejfehér", utalva az elefántcsont anyagára.</p>
+        </div>
+        <div class="card">
+          <h3>Aphrodité</h3>
+          <p>A szerelem istennője, aki Pygmalion imáit meghallgatva életet lehel a szoborba. Ciprus szigetének fő istenasszonya.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ovidius" class="section">
+    <div class="container">
+      <span class="section-tag">III. fejezet</span>
+      <h2>Ovidius és a Metamorphoses</h2>
+      <div class="divider"></div>
+      <p>A Pygmalion-mítosz leghíresebb változata Publius Ovidius Naso <em>Metamorphoses</em> (Átváltozások) c.művében olvasható, a X. könyvben, Kr. e. 8 körül. A mű 15 könyvből áll és több mint 250 mitológiai átváltozást dolgoz fel hexameterben.</p>
+      <p>Ovidius a történetet Orpheus szájába adja — a lantjátékos mesél a férfiakról, akik rendellenes szerelmet választottak. Pygmalion esetében azonban az istennő kegyesnek bizonyul.</p>
+      <blockquote>
+        <p>„Os impressum trepidare..." — az arcra nyomott csók reszketni kezdett, az élőre jellemző melegséggel.</p>
+        <cite>Ovidius · Metamorphoses X, 280–283</cite>
+      </blockquote>
+      <p>Az ovidiusi változat különlegessége, hogy az átváltozás fokozatos és érzéki — nem hirtelen csoda, hanem a szeretet lassú győzelme az anyag felett.</p>
+    </div>
+  </section>
+
+  <section id="utelet" class="section alt">
+    <div class="container">
+      <span class="section-tag">IV. fejezet</span>
+      <h2>A mítosz utóélete</h2>
+      <div class="divider"></div>
+      <div class="cards">
+        <div class="card">
+          <h3>George Bernard Shaw</h3>
+          <p>1913-ban Shaw <em>Pygmalion</em> c. színdarabját írta, amelyben Henry Higgins fonetikus egy egyszerű áruslányból „tökéletes hölgyet" farag.</p>
+        </div>
+        <div class="card">
+          <h3>My Fair Lady</h3>
+          <p>Shaw darabjából készült az 1964-es Oscar-díjas musical Audrey Hepburn főszereplésével — 8 Oscar-díjat nyert.</p>
+        </div>
+        <div class="card">
+          <h3>Pygmalion-effektus</h3>
+          <p>A pszichológiában: a pozitív elvárások (tanár → diák) valóban javítják a teljesítményt. Rosenthal-effektusnak is hívják.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="kviz" class="section">
+    <div class="container">
+      <span class="section-tag">Tudásteszt</span>
+      <h2>Pygmalion kvíz</h2>
+      <div class="divider"></div>
+      <p class="quiz-intro">Tíz kérdés a mítoszról, Ovidiusról és az utókorról. Mennyit tudsz?</p>
+      <div class="quiz-box">
+        <div id="quiz-ui">
+          <div class="quiz-header">
+            <span id="q-counter">1 / 10</span>
+            <div class="progress-bar"><div class="progress-fill" id="q-bar" style="width:10%"></div></div>
+            <span id="q-score">0 pont</span>
+          </div>
+          <p class="q-num" id="q-num">1. kérdés</p>
+          <p class="q-text" id="q-text"></p>
+          <div class="options" id="q-options"></div>
+          <p class="feedback" id="q-feedback"></p>
+          <div class="quiz-nav">
+            <button id="btn-next" class="btn-next hidden">Következő →</button>
+          </div>
+        </div>
+        <div id="quiz-result" class="result hidden">
+          <p class="result-score" id="final-score">0/10</p>
+          <p class="result-msg" id="result-msg"></p>
+          <button onclick="restartQuiz()" class="btn-retry">Újra próbálom</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Pygmalion · Görög mitológia · Ovidius Metamorphoses X</p>
+  </footer>
+
+  <script>
+    var questions = [
+      {
+        q: "Melyik ókori szerző örökítette meg leghíresebben a Pygmalion-mítoszt?",
+        options: ["Vergilius", "Ovidius", "Homérosz", "Horatius"],
+        correct: 1,
+        exp: "Ovidius Metamorphoses c. művének X. könyvében olvasható a Pygmalion-történet."
+      },
+      {
+        q: "Milyen anyagból faragta Pygmalion a szobrát?",
+        options: ["Márványból", "Bronzból", "Elefántcsontból", "Alabástromból"],
+        correct: 2,
+        exp: "Pygmalion elefántcsontból (lat. ebur) alkotta meg a szobrot."
+      },
+      {
+        q: "Melyik istennő keltette életre Pygmalion szobrát?",
+        options: ["Artemisz", "Héra", "Aphrodité / Vénusz", "Athéné"],
+        correct: 2,
+        exp: "Aphrodité, a szerelem istennője hallgatta meg Pygmalion imáját."
+      },
+      {
+        q: "Melyik szigethez kapcsolódik a Pygmalion-mítosz?",
+        options: ["Kréta", "Ciprus", "Lesbos", "Rhodosz"],
+        correct: 1,
+        exp: "A mítosz Cipruson játszódik — Aphrodité legszentebbnek tartott szigetén."
+      },
+      {
+        q: "Mi a neve az életre kelt szobornak a késő antik hagyományban?",
+        options: ["Kalüpszó", "Galatea", "Penélopé", "Ariadné"],
+        correct: 1,
+        exp: "A hagyomány Galateának nevezi a szobrot — jelentése: tejfehér."
+      },
+      {
+        q: "Melyik könyvben szerepel a Pygmalion-epizód a Metamorphosesben?",
+        options: ["V. könyv", "VIII. könyv", "X. könyv", "XII. könyv"],
+        correct: 2,
+        exp: "A Pygmalion-történet a Metamorphoses X. könyvében található."
+      },
+      {
+        q: "Ki írta a modern Pygmalion c. színdarabot 1913-ban?",
+        options: ["Oscar Wilde", "George Bernard Shaw", "Henrik Ibsen", "Anton Csehov"],
+        correct: 1,
+        exp: "George Bernard Shaw írta a Pygmalion c. darabot, amelyben Higgins professzor neveli Elizát."
+      },
+      {
+        q: "Melyik musicalfilm alapja Shaw Pygmalion c. darabja?",
+        options: ["Cabaret", "My Fair Lady", "West Side Story", "An American in Paris"],
+        correct: 1,
+        exp: "My Fair Lady (1964) Audrey Hepburn főszereplésével — 8 Oscar-díjat nyert."
+      },
+      {
+        q: "Mi a Pygmalion-effektus a pszichológiában?",
+        options: [
+          "Valaki saját tükörképébe szeret bele",
+          "A pozitív elvárások javítják a teljesítményt",
+          "Az alkotó beleszeret saját művébe",
+          "A tökéletes társ utáni vágyakozás"
+        ],
+        correct: 1,
+        exp: "A Pygmalion-effektus: a pozitív elvárások (pl. tanár a diák felé) valóban javítják az eredményt."
+      },
+      {
+        q: "Ki Pygmalion és Galatea gyermeke a mítosz szerint?",
+        options: ["Adónisz", "Erósz", "Paphos", "Küprisz"],
+        correct: 2,
+        exp: "Paphos — akinek neve Ciprus egyik városának névadója — Pygmalion és Galatea gyermeke."
+      }
+    ];
+
+    var current = 0;
+    var score = 0;
+    var answered = false;
+
+    function render() {
+      var q = questions[current];
+      document.getElementById('q-counter').textContent = (current + 1) + ' / 10';
+      document.getElementById('q-num').textContent = (current + 1) + '. kérdés';
+      document.getElementById('q-text').textContent = q.q;
+      document.getElementById('q-bar').style.width = ((current + 1) * 10) + '%';
+      document.getElementById('q-feedback').textContent = '';
+      document.getElementById('q-feedback').style.color = '#a09070';
+      document.getElementById('btn-next').classList.add('hidden');
+      answered = false;
+
+      var optsEl = document.getElementById('q-options');
+      optsEl.innerHTML = '';
+      for (var i = 0; i < q.options.length; i++) {
+        var btn = document.createElement('button');
+        btn.className = 'opt';
+        btn.textContent = q.options[i];
+        btn.setAttribute('data-idx', i);
+        btn.onclick = handleClick;
+        optsEl.appendChild(btn);
+      }
+    }
+
+    function handleClick(e) {
+      if (answered) return;
+      answered = true;
+      var idx = parseInt(e.currentTarget.getAttribute('data-idx'));
+      var q = questions[current];
+      var btns = document.querySelectorAll('.opt');
+
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].disabled = true;
+        if (i === q.correct) btns[i].classList.add('show-ok');
+      }
+
+      var fb = document.getElementById('q-feedback');
+      if (idx === q.correct) {
+        btns[idx].classList.remove('show-ok');
+        btns[idx].classList.add('correct');
+        score++;
+        document.getElementById('q-score').textContent = score + ' pont';
+        fb.style.color = '#7dca7d';
+        fb.textContent = 'Helyes! — ' + q.exp;
+      } else {
+        btns[idx].classList.add('wrong');
+        fb.style.color = '#d07070';
+        fb.textContent = 'Nem jó. — ' + q.exp;
+      }
+
+      var btn = document.getElementById('btn-next');
+      btn.classList.remove('hidden');
+      btn.textContent = current < 9 ? 'Következő →' : 'Eredmény →';
+    }
+
+    document.getElementById('btn-next').onclick = function() {
+      current++;
+      if (current < questions.length) {
+        render();
+      } else {
+        showResult();
+      }
+    };
+
+    function showResult() {
+      document.getElementById('quiz-ui').style.display = 'none';
+      document.getElementById('quiz-result').classList.remove('hidden');
+      document.getElementById('final-score').textContent = score + '/10';
+
+      var msgs = [
+        [0, 3, "A márványszobor még nem árulta el titkait... Próbáld újra!"],
+        [4, 5, "Jó kezdet! Pygmalion szeretné, ha mélyebbre ásnál."],
+        [6, 7, "Szép teljesítmény — a szobor formát ölt kezeid közt!"],
+        [8, 9, "Kiváló! Aphrodité maga is elégedett lenne."],
+        [10, 10, "Tökéletes! Galatea is büszke lenne rád!"]
+      ];
+
+      var msg = msgs[0][2];
+      for (var i = 0; i < msgs.length; i++) {
+        if (score >= msgs[i][0] && score <= msgs[i][1]) { msg = msgs[i][2]; break; }
+      }
+      document.getElementById('result-msg').textContent = msg;
+    }
+
+    function restartQuiz() {
+      current = 0; score = 0; answered = false;
+      document.getElementById('q-score').textContent = '0 pont';
+      document.getElementById('quiz-ui').style.display = 'block';
+      document.getElementById('quiz-result').classList.add('hidden');
+      render();
+    }
+
+    render();
+  </script>
+</body>
+</html>
